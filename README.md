@@ -1,6 +1,6 @@
 # PROTECT-R: a hands-free safety wearable that works offline
 
-In an emergency there may be no time to unlock a phone or press an SOS button. PROTECT-R is a small wearable that watches for abnormal movement and distress words, then sends an alert with the wearer's location over LoRa or SMS. It needs no internet connection.
+In an emergency there may be no time to unlock a phone or press an SOS button. PROTECT-R is a wearable designed to notice abnormal movement and distress words, then send an alert with the wearer's location over LoRa or SMS, without an internet connection.
 
 Built by a team of four for PECHACKS 4.0 (Women Empowerment, Open Track).
 
@@ -8,8 +8,8 @@ Built by a team of four for PECHACKS 4.0 (Women Empowerment, Open Track).
 
 ## Highlights
 
-- **Hands-free:** motion, gesture and voice cues start the alert, with no button to press.
-- **Offline:** alerts go out over 433 MHz LoRa, with GSM/SMS as the fallback.
+- **Hands-free:** motion, gesture and voice cues are meant to start the alert, with no button to press.
+- **Offline:** alerts are planned over 433 MHz LoRa, with GSM/SMS as the fallback.
 - **Own hardware:** a KiCad schematic and board layout around an ESP32-S3.
 - **Discreet:** designed to be worn as a bangle, necklace or cap.
 - **Evidence:** the design encrypts recordings with AES-256 and hashes them with SHA-256.
@@ -51,12 +51,17 @@ flowchart LR
 | Hardware prototype | Built and wired by hand |
 | Schematic and board layout | Designed in KiCad |
 | Motion and audio detection | Designed; the models are not in this repository |
-| ESP32 access point, web server and LoRa setup | [Running on the prototype](assets/esp32-local-network-test.png) |
+| ESP32 access point and web server | [Running, with LoRa set to 433 MHz](assets/esp32-local-network-test.png) |
 | Sensor data in MongoDB | [Working with generated test data](assets/mongodb-real-time-sensor-values.png) |
-| Live data from the LoRa receiver | Next step |
-| Packet acknowledgement and retry | Planned |
 
 This repository holds the design documents, not the firmware source.
+
+**Next steps**
+
+- Feed the database from the LoRa receiver instead of generated records.
+- Add packet acknowledgement, retry and device authentication.
+- Train the detection models on more representative data.
+- Sync reliably after a lost connection, and keep an event history.
 
 ## Read more
 
